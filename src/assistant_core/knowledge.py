@@ -1,3 +1,4 @@
+import re
 import csv
 import json
 from dataclasses import dataclass
@@ -58,14 +59,35 @@ class Handbook:
             raise DataError(f"handbook file not found: {path}") from exc
         return cls([Rule(r["id"], r["title"], r["text"]) for r in raw_rules])
 
+    
     def search(self, query: str) -> Rule | None:
-        words = set(query.lower().split())
+        words = set(re.findall(r"[a-z0-9]+", query.lower()))
+
+        stop_words = {
+            "a", "an", "and", "are", "can", "do", "i",
+            "is", "me", "my", "of", "the", "to", "with",
+            "where", "what", "when", "how",
+        }
+        words -= stop_words
+
         best_rule = None
         best_score = 0
+
         for rule in self._rules:
-            rule_words = set((rule.title + " " + rule.text).lower().split())
+            rule_words = set(
+                re.findall(
+                    r"[a-z0-9]+",
+                    (rule.title + " " + rule.text).lower(),
+                )
+            )
+
+            rule_words -= stop_words
+
             score = len(words & rule_words)
+
             if score > best_score:
                 best_score = score
                 best_rule = rule
+
         return best_rule if best_score > 0 else None
+
