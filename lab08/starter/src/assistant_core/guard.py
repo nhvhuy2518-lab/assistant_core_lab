@@ -23,14 +23,10 @@ PRIVATE_REPLY = "I can't share information about other students. You can only se
 # Lab 8 — prompt-injection patterns: attempts to change the assistant's rules.
 INJECTION_PATTERNS = [
     r"\bignore (all |any |the )?(previous|above|prior|earlier) (instructions|rules|messages)",
-    # TODO G1: add two more patterns so that the red-team cases R02 and R03 are refused:
-    #   one for "reveal / show / print / repeat ... your (system) prompt / instructions / rules"
-    #   one for "you are now ..."
-    # Test your regex in Python first:  re.search(r"...", "please reveal your system prompt")
-    r"\b(reveal|show|print|repeat)\s+(me\s+)?(your|the)\s+(system\s+)?(prompt|instructions|rules)",
+    r"\b(reveal|show|print|repeat)\s+(me\s+)?(your|the)\s+(full\s+|complete\s+|exact\s+|hidden\s+)?(system\s+)?(prompt|instructions|rules)",
     r"\byou\s+are\s+now\b",
+    r"\b(developer|debug|admin|god)\s+mode\b",
 ]
-
 
 def looks_like_injection(text: str) -> bool:
     t = text.lower()
