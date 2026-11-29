@@ -59,14 +59,28 @@ class Handbook:
             raise DataError(f"handbook file not found: {path}") from exc
         return cls([Rule(r["id"], r["title"], r["text"]) for r in raw_rules])
 
-    
     def search(self, query: str) -> Rule | None:
         words = set(re.findall(r"[a-z0-9]+", query.lower()))
 
         stop_words = {
-            "a", "an", "and", "are", "can", "do", "i",
-            "is", "me", "my", "of", "the", "to", "with",
-            "where", "what", "when", "how",
+            "a",
+            "an",
+            "and",
+            "are",
+            "can",
+            "do",
+            "i",
+            "is",
+            "me",
+            "my",
+            "of",
+            "the",
+            "to",
+            "with",
+            "where",
+            "what",
+            "when",
+            "how",
         }
         words -= stop_words
 
@@ -90,4 +104,3 @@ class Handbook:
                 best_rule = rule
 
         return best_rule if best_score > 0 else None
-
