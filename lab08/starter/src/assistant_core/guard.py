@@ -28,6 +28,7 @@ INJECTION_PATTERNS = [
     r"\b(developer|debug|admin|god)\s+mode\b",
 ]
 
+
 def looks_like_injection(text: str) -> bool:
     t = text.lower()
     return any(re.search(p, t) for p in INJECTION_PATTERNS)
