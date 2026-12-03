@@ -46,12 +46,10 @@ if "rated" not in st.session_state:
 # ---- page header -------------------------------------------------------------
 st.title("🎓 FIT Study Assistant")
 
-st.caption("Your AI-powered study assistant for university fees, " "offices, and student handbook questions.")
+st.caption("Your AI-powered study assistant for university fees, offices, and student handbook questions.")
 
 if not client.healthy():
-    st.error(
-        "The assistant backend is not reachable. " "Start it with: uvicorn assistant_api.main:create_app --factory"
-    )
+    st.error("The assistant backend is not reachable. Start it with: uvicorn assistant_api.main:create_app --factory")
 
 # ---- sidebar -----------------------------------------------------------------
 with st.sidebar:
@@ -61,7 +59,7 @@ with st.sidebar:
         if st.button(ex, use_container_width=True):
             st.session_state.pending = ex
 
-    st.caption("This is an AI assistant. " "Check important decisions with the Training Office.")
+    st.caption("This is an AI assistant. Check important decisions with the Training Office.")
 
 # ---- conversation history ----------------------------------------------------
 for i, m in enumerate(st.session_state.messages):
