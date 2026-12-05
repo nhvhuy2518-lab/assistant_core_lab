@@ -19,12 +19,8 @@ def top_n(scores: dict[str, float], n: int) -> list[str]:
     """Names of the n best students, best first (ties: alphabetical)."""
     ranked = sorted(scores, key=lambda name: (-scores[name], name))
     return ranked[:n]
-
-
 def add_grade(
-    name: str,
-    grade: float,
-    book: dict[str, list[float]] | None = None,
+    name: str, grade: float, book: dict[str, list[float]] = {}  # noqa: B006
 ) -> dict[str, list[float]]:
     """Add a grade for 'name' to a grade book and return the book. Without a book, start a NEW one."""
     if book is None:

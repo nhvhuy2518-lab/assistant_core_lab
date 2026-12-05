@@ -1,0 +1,18 @@
+# never copy these into an image
+.env
+.venv/
+.git/
+**/__pycache__/
+*.pyc
+*.db
+.pytest_cache/
+.ruff_cache/
+redteam/report.md
+tests/
+# Lab 9 review (team lead): keep any local env variants and CI/editor files out of the build context
+.env.*
+!.env.example
+.github/
+.vscode/
+.idea/
+*.log
