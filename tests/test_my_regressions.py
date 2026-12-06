@@ -34,8 +34,3 @@ def test_ui_contains_reminder_to_verify_answer_relevance():
     assert "Please verify that this answer addresses your question." in app_source
     assert "incorrect or irrelevant" in app_source
     assert "Training Office" in app_source
-
-
-def test_intentional_h1_failure():
-    assert 1 == 2
-
